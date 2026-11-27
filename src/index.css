@@ -1,0 +1,15 @@
+@import '@fontsource-variable/bricolage-grotesque';
+@tailwind base; @tailwind components; @tailwind utilities;
+:root{--bg:#F8FAFC;--surface:#FFFFFF;--surface-2:#EEF2F7;--text:#172033;--muted:#55657A;--border:#7C8BA1;
+--primary:#123B66;--on-primary:#FFFFFF;--accent:#38BDF8;--on-accent:#172033;--link:#123B66;--focus:#123B66;--ok:#166534;
+--hero:#123B66;--on-hero:#FFFFFF;--foot:#0B2A4A;--on-foot:#F4F7FB;--gold:#38BDF8}
+[data-theme='dark']{--bg:#080D18;--surface:#162338;--surface-2:#101A2B;--text:#F4F7FB;--muted:#A3B2C7;--border:#5B6E88;
+--primary:#36D6F5;--on-primary:#080D18;--accent:#36D6F5;--on-accent:#080D18;--link:#36D6F5;--focus:#36D6F5;--ok:#4ADE80;
+--hero:#101A2B;--on-hero:#F4F7FB;--foot:#080D18;--on-foot:#A3B2C7;--gold:#36D6F5}
+html{scroll-padding-top:5rem}
+body{background:var(--bg);color:var(--text);font-family:'Bricolage Grotesque Variable',system-ui,sans-serif;line-height:1.6}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+a{color:var(--link)}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;z-index:99;background:var(--surface);padding:.5rem 1rem}
+[data-saver='on'] .media{display:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
