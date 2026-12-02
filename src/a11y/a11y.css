@@ -1,0 +1,17 @@
+/* Accessibility options: every rule only applies after the matching switch is turned on. */
+html[data-dys=on] .ih{font-family:Verdana,'Trebuchet MS','Segoe UI',system-ui,sans-serif!important;letter-spacing:.05em;word-spacing:.16em}
+html[data-dys=on] .ih :is(p,li,dd){text-align:left!important}
+html[data-lh=on] .ih :is(p,li,dd,summary,label,td,span){line-height:var(--a11y-lh)!important}
+html[data-ls=on] .ih{letter-spacing:var(--a11y-ls)}
+html[data-narrow=on] .ih main article{max-width:42rem;margin-inline:auto}
+html[data-ul=on] .ih :is(main p,main li,main dd,footer) a{text-decoration:underline!important;text-underline-offset:3px}
+html[data-calm=on] *,html[data-calm=on] *::before,html[data-calm=on] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+/* focus mode: only the lesson or page content stays */
+html[data-focus=on] .ih :is(header,aside):not([data-a11y-keep]),html[data-focus=on] nav[aria-label="Quick navigation"],html[data-focus=on] nav[aria-label="Mobile"],html[data-focus=on] .ih button.fixed[class~="right-4"],html[data-focus=on] [aria-label="Alumm guide chat"]{display:none!important}
+html[data-focus=on] .ih div.grid[class*="20rem_1fr"]{display:block!important;max-width:48rem}
+html[data-focus=on] .ih div[class*="lg:pl-64"]{padding-left:0!important}
+/* switch scanning */
+.a11y-scan-target{outline:4px solid var(--brand)!important;outline-offset:3px!important;background-color:color-mix(in srgb,var(--brand) 16%,transparent)!important;border-radius:.5rem}
+/* reading ruler */
+#a11y-ruler{position:fixed;inset:0;z-index:45;pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,.5) calc(var(--ry,300px) - 30px),transparent calc(var(--ry,300px) - 30px),transparent calc(var(--ry,300px) + 30px),rgba(0,0,0,.5) calc(var(--ry,300px) + 30px))}
+.a11y-cap mark{background:var(--accent);color:var(--on-accent);border-radius:.25rem;padding:0 .15em}

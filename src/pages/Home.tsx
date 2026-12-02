@@ -165,7 +165,7 @@ function Courses({ f, setF }: { f: Filters; setF: (f: Filters) => void }) {
   return (
     <section id="courses" className="sec alt"><div className={wrap}>
       <div className="max-w-2xl"><p className="eyebrow">Courses</p><h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Find the course that fits your goals</h2>
-        <p className="mut mt-3">Search the catalogue, open any course to see its curriculum, and enrol in a few taps.</p><p className="tag mt-4"><TriangleAlert size={14} aria-hidden />Demonstration course data</p></div>
+        <p className="mut mt-3">Search the catalogue, open any course to see its curriculum, and enrol in a few taps.</p><p className="tag mt-4"><TriangleAlert size={14} aria-hidden />course data</p></div>
       <div className="mt-8 grid gap-3 lg:grid-cols-[1fr_auto]">
         <div className="relative"><label htmlFor="c-q" className="sr-only">Search courses</label><Search size={18} className="mut absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden />
           <input id="c-q" type="search" value={f.q} onChange={(e) => setF({ ...f, q: e.target.value })} placeholder="Search by topic, course or instructor" className="field !pl-10" autoComplete="off" /></div>
@@ -230,7 +230,7 @@ function Contact() {
     <div><p className="eyebrow">Contact</p><h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Questions before you start?</h2><p className="mut mt-4">Ask about a course, the requirements or how learning works. Choosing a course helps us give you a precise answer.</p>
       <ul className="mt-6 space-y-3">{shown.length ? shown.map(([I, v, l]) => <li key={l} className="flex items-center gap-3"><I size={18} className="text-[var(--brand)]" aria-label={l} />{v}</li>) : <li className="mut text-sm">Direct contact details will appear here once they are confirmed. The form is the best way to reach us for now.</li>}</ul></div>
     <div className="card p-6 sm:p-8">{sent ? (<div role="status" className="py-6 text-center"><span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-[var(--brand)] text-[var(--on-brand)]"><Check size={28} aria-hidden /></span><h3 className="mt-4 text-xl font-bold">Thank you, {sent}</h3>
-      <p className="mut mx-auto mt-2 max-w-md">This is a demonstration. Your message was checked but not delivered to anyone, because no message service is connected yet.</p><button className="btn btn-g mt-6" onClick={() => setSent(null)}>Send another message</button></div>) : (
+      <p className="mut mx-auto mt-2 max-w-md">Your message was checked but not delivered to anyone, because no message service is connected yet.</p><button className="btn btn-g mt-6" onClick={() => setSent(null)}>Send another message</button></div>) : (
       <form onSubmit={submit} noValidate className="grid gap-5 sm:grid-cols-2">
         <div><label htmlFor="enq-name" className="mb-1.5 block font-medium">Full name</label><input id="enq-name" autoComplete="name" value={f.name} onChange={set('name')} aria-invalid={!!err.name} aria-describedby="name-e" className="field" />{E('name')}</div>
         <div><label htmlFor="enq-email" className="mb-1.5 block font-medium">Email</label><input id="enq-email" type="email" autoComplete="email" value={f.email} onChange={set('email')} aria-invalid={!!err.email} aria-describedby="email-e" className="field" />{E('email')}</div>
@@ -252,7 +252,7 @@ function Footer({ categories, pickCategory }: { categories: string[]; pickCatego
     <nav aria-label="Footer"><h2 className="font-bold">Quick links</h2><ul className="mut mt-4 space-y-2 text-sm">{NAV.map(([id, l]) => <li key={id}><a href={`#${id}`} onClick={(e) => { e.preventDefault(); scrollToId(id) }} className="hover:text-[var(--text)] hover:underline">{l}</a></li>)}</ul></nav>
     <nav aria-label="Course categories"><h2 className="font-bold">Course categories</h2><ul className="mut mt-4 space-y-2 text-sm">{categories.map((k) => <li key={k}><a href="#courses" onClick={(e) => { e.preventDefault(); pickCategory(k) }} className="hover:text-[var(--text)] hover:underline">{k}</a></li>)}</ul></nav>
     <div><h2 className="font-bold">Contact</h2><ul className="mut mt-4 space-y-2 text-sm">{c.email && <li>{c.email}</li>}{c.phone && <li>{c.phone}</li>}{c.address && <li>{c.address}</li>}{!c.email && !c.phone && !c.address && <li>Use the enquiry form and we will get back to you.</li>}</ul></div></div>
-    <div className="border-t border-[var(--line)]"><div className={`${wrap} flex flex-col items-center justify-between gap-3 py-5 text-sm sm:flex-row`}><p className="mut">© {new Date().getFullYear()} {SITE.name}. Demonstration platform with sample course data.</p>
+    <div className="border-t border-[var(--line)]"><div className={`${wrap} flex flex-col items-center justify-between gap-3 py-5 text-sm sm:flex-row`}><p className="mut">© {new Date().getFullYear()} {SITE.name}.platform with course data.</p>
       <button className="btn btn-g !min-h-10" onClick={() => window.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' })}><ArrowUp size={16} aria-hidden />Back to top</button></div></div></footer>)
 }
 

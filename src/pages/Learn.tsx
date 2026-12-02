@@ -10,6 +10,7 @@ import { Bar } from '../components/ui/bits'
 import { allLessons, getCourse, moduleOf } from '../services/courseService'
 import { complete, isDone, isEnrolled, isOffline, isUnlocked, progress, removeOffline, saveOffline } from '../services/progressService'
 import type { Course } from '../types'
+import LessonTools from '../a11y/LessonTools'
 export default function Learn() {
   const { courseId, lessonId } = useParams(); const { user } = useAuth(); const toast = useToast(); useVersion(); const online = useOnline()
   const [finished, setFinished] = useState(false)
@@ -43,6 +44,7 @@ export default function Learn() {
       <main id="main" className="min-w-0"><article className="card up p-6 sm:p-8">
         <p className="eyebrow">Module {c.curriculum.indexOf(mod) + 1} · {mod.title}</p><h1 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">{l.title}</h1>
         <p className="mut mt-2 flex flex-wrap items-center gap-3 text-sm"><span>{l.minutes} min read</span>{done && <span className="tag text-[var(--brand)]"><CheckCircle2 size={14} aria-hidden />Completed</span>}{off && <span className="tag"><CloudDownload size={14} aria-hidden />Available offline</span>}{!enrolled && <span className="tag">Preview</span>}{!online && <span className="tag">You are offline</span>}</p>
+        <LessonTools lesson={l} moduleTitle={mod.title} actions={{ complete: finish, next: nxt && nxtOpen ? `/learn/${c.id}/${nxt.id}` : undefined, prev: prev ? `/learn/${c.id}/${prev.id}` : undefined }} />
         {!enrolled && !l.preview ? <div className="mt-8 rounded-2xl border border-dashed border-[var(--fb)] p-8 text-center"><Lock className="mx-auto text-[var(--brand)]" aria-hidden /><h2 className="mt-3 text-xl font-bold">Enrol to unlock this lesson</h2><p className="mut mt-1">The first lesson is open to preview. Enrol to study the rest and track your progress.</p><Link to={`/courses/${c.id}?enrol=1`} className="btn btn-p mt-5">Enrol in this course</Link></div> : <>
           <section className="mt-6" aria-labelledby="l-in"><h2 id="l-in" className="text-lg font-bold">In this lesson</h2><p className="mt-2 text-lg leading-relaxed">{l.summary}</p></section>
           <section className="mt-6" aria-labelledby="l-key"><h2 id="l-key" className="text-lg font-bold">Key ideas</h2><ul className="mt-3 space-y-2">{l.points.map((p) => <li key={p} className="flex gap-3 rounded-xl bg-[var(--bg2)] p-3"><Check size={18} className="mt-0.5 shrink-0 text-[var(--brand)]" aria-hidden />{p}</li>)}</ul></section>
@@ -55,7 +57,7 @@ export default function Learn() {
           {nxt ? (nxtOpen ? <Link to={`/learn/${c.id}/${nxt.id}`} className="btn btn-p">Next lesson<ArrowRight size={18} aria-hidden /></Link> : <span className="mut text-sm">Complete this lesson to unlock the next.</span>) : <Link to="/dashboard/certificates" className="btn btn-g">Certificates</Link>}</div>}
         {!enrolled && l.preview && <div className="mt-8 border-t border-[var(--line)] pt-6"><Link to={`/courses/${c.id}?enrol=1`} className="btn btn-p">Enrol to continue<ArrowRight size={18} aria-hidden /></Link></div>}
       </article><p className="mut mt-3 text-xs">Lessons are short reading material. Saved lessons stay on this device and open without a connection.</p></main></div>
-    {finished && <Modal title="Course complete" hideTitle onClose={() => setFinished(false)}><div className="py-4 text-center"><span className="pop mx-auto grid h-16 w-16 place-items-center rounded-full bg-[var(--brand)] text-[var(--on-brand)]"><Trophy size={30} aria-hidden /></span><h2 className="mt-4 text-2xl font-bold">You finished {c.title}!</h2><p className="mut mt-2">Your demonstration certificate is ready.</p><div className="mt-6 flex flex-wrap justify-center gap-3"><Link to="/dashboard/certificates" className="btn btn-p">View certificate</Link><Link to="/dashboard" className="btn btn-g">Back to dashboard</Link></div></div></Modal>}
+    {finished && <Modal title="Course complete" hideTitle onClose={() => setFinished(false)}><div className="py-4 text-center"><span className="pop mx-auto grid h-16 w-16 place-items-center rounded-full bg-[var(--brand)] text-[var(--on-brand)]"><Trophy size={30} aria-hidden /></span><h2 className="mt-4 text-2xl font-bold">You finished {c.title}!</h2><p className="mut mt-2">Your certificate is ready.</p><div className="mt-6 flex flex-wrap justify-center gap-3"><Link to="/dashboard/certificates" className="btn btn-p">View certificate</Link><Link to="/dashboard" className="btn btn-g">Back to dashboard</Link></div></div></Modal>}
   </Themed>)
 }
 function Contents({ c, cur, uid }: { c: Course; cur: string; uid: string }) {

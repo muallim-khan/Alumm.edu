@@ -17,5 +17,5 @@ export default function Profile() {
       <section className="card p-6" aria-labelledby="pr"><h2 id="pr" className="text-xl font-bold">Learning preferences</h2>
         {p.status === 'done' ? <dl className="mt-4 space-y-3 text-sm"><div><dt className="mut">Goal</dt><dd className="font-semibold">{labelOf(GOALS, p.goal)}</dd></div><div><dt className="mut">Interests</dt><dd className="mt-1 flex flex-wrap gap-2">{p.interests.map((i) => <span key={i} className="tag">{labelOf(INTERESTS, i)}</span>)}</dd></div><div><dt className="mut">Experience</dt><dd className="font-semibold">{labelOf(LEVELS, p.level)}</dd></div><div><dt className="mut">Time</dt><dd className="font-semibold">{labelOf(HOURS, p.hours)}</dd></div><div><dt className="mut">Budget</dt><dd className="font-semibold">{labelOf(BUDGETS, p.budget)}</dd></div></dl> : <p className="mut mt-4">You have not set your preferences yet. Answer five quick questions to get recommendations that fit you.</p>}
         <Link to="/onboarding?edit=1" className="btn btn-p mt-5">{p.status === 'done' ? 'Retake the questionnaire' : 'Personalise now'}</Link></section></div>
-    <p className="mut mt-6 text-sm">This is a demonstration account stored in this browser only.</p></div>)
+    <p className="mut mt-6 text-sm">This account stored in this browser only.</p></div>)
 }
